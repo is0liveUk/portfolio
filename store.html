@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store - Olivier Charest-Descomme</title>
+<meta name="description" content="Hoodies and apparel designed by Olivier Charest-Descomme.">
+<meta property="og:title" content="Olivier's Store">
+<meta property="og:description" content="Hoodies and apparel designed by Olivier Charest-Descomme.">
+<meta property="og:image" content="https://hcocd.com/media/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ---- shared brand base: identical on every page ---- */
+body{margin:0;background:#E9E9E6}
+a{color:#111111;text-decoration:none}a:hover{color:#3C7A1E}
+.cd{font-family:'Barlow Condensed',sans-serif}
+.mark{flex:none;display:flex;align-items:center;color:#C8FF00}.mark svg{width:42px;height:auto;display:block}.foot-mark{width:48px;height:auto;display:block;color:#C8FF00}
+.para{clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
+.nav{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;padding:12px 6px}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(24px) saturate(160%) brightness(1.05);backdrop-filter:blur(24px) saturate(160%) brightness(1.05);border:1px solid rgba(255,255,255,.35);border-radius:0;box-shadow:inset 1px 1px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.28);color:#FFFFFF;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;padding:18px 22px;min-width:280px;max-width:460px}
+.card .logo{color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.card .meta{color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1}
+.meta{font-size:13px;color:#2E2E2C;line-height:1.4}
+.colL{flex:1 1 320px;background:#F6F6F4;padding:44px 36px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.colR{flex:999 1 560px;min-width:0;background:#07070B;padding:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;box-sizing:border-box}
+.h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:32px;line-height:1.04}
+.k{margin:0 0 4px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#3C7A1E}
+.body{margin:0;font-size:16px;line-height:1.6;color:#3E3E3B}
+.quote{background:#FFFFFF;color:#111111;font-family:'Barlow Condensed',sans-serif;font-size:24px;line-height:1.25;text-align:center;padding:22px 30px;max-width:480px;align-self:flex-end;box-shadow:0 0 0 1px #111111}
+.more{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;text-transform:uppercase;letter-spacing:.02em;border-bottom:3px solid #C8FF00;align-self:flex-start;padding:6px 0}
+.m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero{position:relative;width:100%;aspect-ratio:16 / 7;min-height:360px;overflow:hidden;background:#07070B}
+.herocard{position:absolute;right:32px;bottom:32px}
+a.card{text-decoration:none;cursor:pointer;transition:background .2s ease,transform .2s ease}
+a.card:hover{background:linear-gradient(135deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.16) 60%,rgba(255,255,255,.22) 100%);transform:translateY(-2px)}
+.go{display:inline-block;margin-left:10px;font-size:18px;line-height:1;color:#C8FF00;transition:transform .2s ease}
+a.card:hover .go{transform:translateX(4px)}
+a.more{transition:border-color .2s ease,padding .2s ease}a.more:hover{border-bottom-width:5px;color:#111111}
+.wrap{max-width:1360px;margin:0 auto}
+.site-head a{color:#FFFFFF}.site-head a:hover{color:#C8FF00}
+/* ---- page-specific ---- */
+</style>
+<style>
+/* Static-site fixes: keep the email address inside narrow phones */
+a[href^="mailto:"]{overflow-wrap:anywhere;max-width:100%}
+footer > div > div{min-width:0}
+@media (max-width: 480px){
+  footer a[href^="mailto:"]{font-size:22px !important}
+  #contact a.cd[href^="mailto:"][style*="background"]{font-size:16px !important;padding:12px 16px !important}
+}
+</style>
+<!-- PostHog analytics -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
+  api_host: 'https://us.i.posthog.com',
+  defaults: '2026-05-30',
+  person_profiles: 'identified_only'
+});
+</script>
+<style>
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.st-card{background:#FFFFFF;display:flex;flex-direction:column}
+.st-img{position:relative;aspect-ratio:1 / 1;background:#F6F6F4;overflow:hidden}
+.st-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.st-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.st-tag{align-self:flex-start;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;background:#C8FF00;color:#111111}
+.st-tag.c{background:#E9E9E6;color:#4E4E4B}
+.buy{align-self:flex-start;margin-top:auto;background:#111111;color:#FFFFFF;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;text-transform:uppercase;letter-spacing:.02em;padding:12px 22px}
+.buy:hover{background:#C8FF00;color:#111111}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:34px;height:34px;border:2px solid #D4D4D0;padding:0;cursor:pointer;border-radius:0}
+.sw button[aria-pressed="true"]{border-color:#111111;box-shadow:0 0 0 2px #C8FF00}
+.gron{display:flex;flex-wrap:wrap;background:#FFFFFF}
+.gron .st-img{flex:1 1 380px;aspect-ratio:auto;min-height:420px}
+.gron .st-body{flex:1 1 380px;padding:48px 44px;gap:18px;justify-content:center}
+@media (max-width:480px){.gron .st-body{padding:32px 20px}.gron .st-img{min-height:320px}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Barlow', sans-serif; color: #111111; background: #E9E9E6; min-height: 100vh;">
+
+<header class="site-head" style="background: #07070B; border-bottom: 1px solid #26262C;">
+<div style="max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+<a href="./" style="display: flex; align-items: center; gap: 14px;"><span class="mark"><svg class="logo-mark" viewBox="0 0 1162 1014" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M11.1 1010.8C4.7 1007.7 1.0 1001.4 1.0 993.8C1.0 990.3 1.7 986.6 2.6 984.7C7.6 974.8 561.6 9.1 563.4 7.2C571.1 -1.4 586.5 -0.9 593.3 8.2C594.6 10.0 722.8 230.0 878.0 497.0C1158.1 978.7 1160.4 982.5 1160.8 988.6C1161.4 997.1 1157.8 1003.8 1150.5 1007.8C1146.9 1009.8 1206.7 1009.5 557.5 1011.5C-51.3 1013.4 16.5 1013.5 11.1 1010.8ZM729.5 977.9C942.9 977.2 1117.6 976.6 1117.8 976.5C1118.2 976.1 578.6 48.0 578.0 48.0C577.5 48.0 44.8 977.0 44.1 979.2C43.8 980.0 82.0 980.1 192.6 979.7C274.5 979.3 516.1 978.5 729.5 977.9ZM150.2 931.0C146.4 928.7 143.6 922.9 144.4 919.0C145.1 915.1 573.6 167.9 576.6 165.2C580.4 161.8 588.0 162.1 591.9 165.7C595.1 168.7 640.7 246.5 642.1 251.3C642.6 253.2 642.5 255.5 641.7 257.9C641.0 259.9 569.5 385.0 482.9 536.0C333.0 797.4 325.5 810.7 325.5 815.3C325.5 819.6 325.9 820.6 329.2 823.6L333.0 827.0L410.7 827.0C453.5 826.9 597.2 826.5 730.0 826.0C955.3 825.2 971.7 825.2 975.0 826.8C978.1 828.3 981.4 833.5 1003.4 871.3C1024.4 907.4 1028.3 914.7 1028.3 918.0C1028.3 922.4 1026.2 926.2 1022.5 928.6C1020.1 930.1 988.7 930.4 623.7 931.6C98.6 933.3 154.2 933.4 150.2 931.0ZM835.1 782.1C831.9 779.4 611.8 399.7 611.7 397.0C611.7 395.5 622.7 375.4 638.1 348.5L664.5 302.5L668.1 302.2C670.2 302.0 672.1 302.4 672.7 303.2C675.0 305.9 947.1 774.5 947.6 776.5C947.9 777.8 947.4 779.5 946.3 780.7C944.5 782.8 943.7 782.8 890.7 783.3C841.8 783.8 836.8 783.6 835.1 782.1Z"></path></svg></span><span class="cd" style="font-size: 24px; font-weight: 600;">Olivier Charest-Descomme</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center;">
+<a class="nav" href="./#work">Work</a>
+<a class="nav" href="about.html">About</a>
+<a class="nav" href="store.html">Store</a>
+<a class="nav" href="about.html#contact" style="background: #C8FF00; color: #111111; padding: 12px 20px;">Contact</a>
+</nav>
+</div>
+</header>
+
+
+<section class="wrap" style="margin-top: 40px; background: #07070B; color: #FFFFFF; padding: 56px 48px; box-sizing: border-box;">
+<div class="cd" style="font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: #C8FF00;">Store</div>
+<h1 class="cd" style="margin: 8px 0 14px; font-size: clamp(44px, 5.4vw, 80px); line-height: 0.95; font-weight: 500;">Things I designed that you can wear.</h1>
+<p class="body" style="color: #C9C9C4; max-width: 640px;">All-over print hoodies, made to order and shipped by Printify. Checkout happens on my Selekta storefront.</p>
+</section>
+
+<section class="wrap" style="margin-top: 24px;">
+<div class="gron">
+<div class="st-img"><img id="gron-img" src="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/19527/gron-pattern-hoodie-blue.jpg?camera_label=front" alt="Grön Pattern Hoodie in Blue"></div>
+<div class="st-body">
+<span class="st-tag">Available</span>
+<h2 class="h3" style="font-size: 44px;">Grön Pattern Hoodie</h2>
+<p class="body">It started as a final-year university assignment to design something big. I wanted a pattern that looked like one thing up close and something else from far away. From across the room it reads as a blur. Get closer and the ghosts and wibbly shapes start to show up.</p>
+<p class="body">It's a seamless repeat, so it's hard to spot where it tiles. I fell for it, made hoodies for myself and my friends, and I've kept using it ever since. Each colourway pairs two high-contrast colours, printed hood to hem.</p>
+<div class="k" id="gron-name" style="margin: 0;">Blue</div>
+<div class="sw" role="group" aria-label="Colour">
+<button type="button" aria-label="Blue" title="Blue" style="background:#2F4FC9" data-img="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/19527/gron-pattern-hoodie-blue.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380555" data-name="Blue" aria-pressed="true"></button>
+<button type="button" aria-label="Cyan Magenta" title="Cyan Magenta" style="background:#3FC8E4" data-img="https://images-api.printify.com/mockup/6b2559e54b3d0abbb40b56c7/74644/19527/gron-pattern-hoodie-cyan-magenta.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380553" data-name="Cyan Magenta" aria-pressed="false"></button>
+<button type="button" aria-label="Green" title="Green" style="background:#1E8A3C" data-img="https://images-api.printify.com/mockup/6b2559e660b16d883301a443/74644/19527/gron-pattern-hoodie-green.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380556" data-name="Green" aria-pressed="false"></button>
+<button type="button" aria-label="Black" title="Black" style="background:#111111" data-img="https://images-api.printify.com/mockup/6b2559e893dfa08a9f0a1a6f/74644/19527/gron-pattern-hoodie-black.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380557" data-name="Black" aria-pressed="false"></button>
+<button type="button" aria-label="Cream" title="Cream" style="background:#EFE3C2" data-img="https://images-api.printify.com/mockup/6b2559e92e366e7bf2091214/74644/19527/gron-pattern-hoodie-cream.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380558" data-name="Cream" aria-pressed="false"></button>
+</div>
+<div class="cd" style="font-size: 22px; font-weight: 500;">$49.99 USD · S to 2XL</div>
+<a class="buy" id="gron-buy" href="https://selekta.printify.me/product/36380555" target="_blank" rel="noopener">Buy ↗</a>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="margin-top: 24px;">
+<div class="st-grid">
+<div class="st-card">
+<div class="st-img"><img src="https://images-api.printify.com/mockup/6abf0552e1ca72a2640e17c0/74646/19527/live-together-hoodie.jpg?camera_label=front" alt="Live Together Hoodie" loading="lazy"></div>
+<div class="st-body">
+<span class="st-tag">Available</span>
+<h3 class="h3">Live Together Hoodie</h3>
+<p class="body">Made for SetSelekta. Black from hood to hem with a tonal print that fades into electric lime, and LIVE and TOGETHER on the back.</p>
+<div class="cd" style="font-size: 20px; font-weight: 500;">$49.99 USD · S to 2XL</div>
+<a class="buy" href="https://selekta.printify.me/product/32624529" target="_blank" rel="noopener">Buy ↗</a>
+</div>
+</div>
+<div class="st-card">
+<div class="st-img"><img src="https://images-api.printify.com/mockup/6975638ba5f7f36b3f0986a6/74646/19527/cybersig-swirl.jpg?camera_label=front" alt="CyberSig Swirl hoodie concept" loading="lazy"></div>
+<div class="st-body">
+<span class="st-tag c">Concept</span>
+<h3 class="h3">CyberSig Swirl</h3>
+<p class="body">Green and indigo tendrils spiralling across a midnight base. An earlier all-over print study, not for sale.</p>
+</div>
+</div>
+</div>
+<div style="padding: 32px 16px 0;"><a class="more" href="https://selekta.printify.me" target="_blank" rel="noopener">Visit the full storefront ↗</a></div>
+</section>
+
+<footer id="contact" style="margin-top: 72px; background: #111111; color: #EDEDEB;">
+<div style="max-width: 1360px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<svg class="foot-mark" viewBox="0 0 1162 1014" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M11.1 1010.8C4.7 1007.7 1.0 1001.4 1.0 993.8C1.0 990.3 1.7 986.6 2.6 984.7C7.6 974.8 561.6 9.1 563.4 7.2C571.1 -1.4 586.5 -0.9 593.3 8.2C594.6 10.0 722.8 230.0 878.0 497.0C1158.1 978.7 1160.4 982.5 1160.8 988.6C1161.4 997.1 1157.8 1003.8 1150.5 1007.8C1146.9 1009.8 1206.7 1009.5 557.5 1011.5C-51.3 1013.4 16.5 1013.5 11.1 1010.8ZM729.5 977.9C942.9 977.2 1117.6 976.6 1117.8 976.5C1118.2 976.1 578.6 48.0 578.0 48.0C577.5 48.0 44.8 977.0 44.1 979.2C43.8 980.0 82.0 980.1 192.6 979.7C274.5 979.3 516.1 978.5 729.5 977.9ZM150.2 931.0C146.4 928.7 143.6 922.9 144.4 919.0C145.1 915.1 573.6 167.9 576.6 165.2C580.4 161.8 588.0 162.1 591.9 165.7C595.1 168.7 640.7 246.5 642.1 251.3C642.6 253.2 642.5 255.5 641.7 257.9C641.0 259.9 569.5 385.0 482.9 536.0C333.0 797.4 325.5 810.7 325.5 815.3C325.5 819.6 325.9 820.6 329.2 823.6L333.0 827.0L410.7 827.0C453.5 826.9 597.2 826.5 730.0 826.0C955.3 825.2 971.7 825.2 975.0 826.8C978.1 828.3 981.4 833.5 1003.4 871.3C1024.4 907.4 1028.3 914.7 1028.3 918.0C1028.3 922.4 1026.2 926.2 1022.5 928.6C1020.1 930.1 988.7 930.4 623.7 931.6C98.6 933.3 154.2 933.4 150.2 931.0ZM835.1 782.1C831.9 779.4 611.8 399.7 611.7 397.0C611.7 395.5 622.7 375.4 638.1 348.5L664.5 302.5L668.1 302.2C670.2 302.0 672.1 302.4 672.7 303.2C675.0 305.9 947.1 774.5 947.6 776.5C947.9 777.8 947.4 779.5 946.3 780.7C944.5 782.8 943.7 782.8 890.7 783.3C841.8 783.8 836.8 783.6 835.1 782.1Z"></path></svg>
+<div class="cd" style="font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: #A9A9B2;">Open to product roles where software meets manufacturing · Toronto / GTA · Hybrid or on-site · English / Français</div>
+<a href="mailto:ocharestdescomme@gmail.com" class="cd" style="color: #FFFFFF; font-size: clamp(30px, 4vw, 52px); font-weight: 500;">ocharestdescomme@gmail.com</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px;">
+<a class="nav" href="https://www.linkedin.com/in/ocharest-descomme/" style="color: #FFFFFF;">LinkedIn</a>
+<a class="nav" href="https://www.youtube.com/@WelmingOlive/shorts" target="_blank" rel="noopener" style="color: #FFFFFF;">YouTube</a>
+<a class="nav" href="https://setselekta.com" style="color: #FFFFFF;">SetSelekta</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+(function(){var im=document.getElementById('gron-img'),buy=document.getElementById('gron-buy'),nm=document.getElementById('gron-name');
+document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.sw button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');im.src=b.dataset.img;im.alt='Grön Pattern Hoodie in '+b.dataset.name;buy.href=b.dataset.url;nm.textContent=b.dataset.name;
+try{posthog.capture('store_colour',{colour:b.dataset.name})}catch(e){}});});
+document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(){try{posthog.capture('store_buy_click',{href:a.href})}catch(e){}})});
+})();
+</script>
+</body>
+</html>

@@ -51,7 +51,12 @@ a.more{transition:border-color .2s ease,padding .2s ease}a.more:hover{border-bot
 .pc .lab{position:absolute;left:0;right:0;bottom:12%;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .pc .t{font-family:'Barlow Condensed',sans-serif;font-weight:300;font-size:64px;line-height:1;color:#FFFFFF}
 .pc .s{font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#E3E3E8}
+.pc .yt{position:absolute;left:0;top:50%;width:100%;aspect-ratio:9 / 16;transform:translateY(-50%);pointer-events:none}
+.pc .yt iframe{width:100%;height:100%;border:0;display:block}
+.pc-link{position:absolute;inset:0;z-index:2;color:#FFFFFF}
 .pc:hover .t{color:#C8FF00}
+.pc .snd{position:absolute;top:12px;right:12px;z-index:3;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:rgba(7,7,11,.7);color:#FFFFFF;border:1px solid rgba(255,255,255,.4);padding:8px 12px;cursor:pointer}
+.pc .snd[aria-pressed="true"]{background:#C8FF00;color:#111111;border-color:#C8FF00}
 @media (max-width: 760px){.cards{flex-direction:column;gap:12px}.pc,.pc.big{flex-basis:auto;width:86%;aspect-ratio:4 / 3}.pc+.pc{margin-left:0}.pc .t{font-size:48px}}
 .ph{position:relative;background:repeating-linear-gradient(135deg,#16161B 0 14px,#1C1C22 14px 28px);overflow:hidden}
 .phl{position:absolute;left:14px;bottom:12px;right:14px;font-size:12px;color:#B9B9C2;line-height:1.5}
@@ -99,7 +104,7 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C2C2CA; max-width: 680px;">I design the systems behind physical products, from the tools to the shop workflows, and I love figuring out how they fit together.</p>
 </div>
 <div class="cards">
-<a class="pc" href="make.html"><video class="m" src="media/bfb0f1283050436c80f8842144d16197.mp4" style="object-position: center 60%;" autoplay muted loop playsinline></video><span class="shade"></span><span class="lab"><span class="t">Physical</span><span class="s">Multimatic · Neon Nine</span></span></a>
+<div class="pc" id="sword-card" data-yt="axvChbpIMMM"><video class="m" src="media/bfb0f1283050436c80f8842144d16197.mp4" style="object-position: center 60%;" autoplay muted loop playsinline></video><span class="shade"></span><a class="pc-link" href="make.html" aria-label="Physical: Multimatic and Neon Nine"><span class="lab"><span class="t">Physical</span><span class="s">Multimatic · Neon Nine</span></span></a><button type="button" class="snd" hidden aria-pressed="false">Sound off</button></div>
 <a class="pc big" href="zeno.html"><video class="m" src="media/156c9a2c318648876ddf805a81cc6733.mp4" autoplay muted loop playsinline></video><span class="shade"></span><span class="lab"><span class="t">Digital</span><span class="s">Product · xix3D</span></span></a>
 <a class="pc" href="setselekta.html"><video class="m" src="media/319f96ca5f745ab0238a78442613b28f.mp4" autoplay muted loop playsinline aria-label="SetSelekta walkthrough: picking EDC Korea sets on Saturday and Sunday, then viewing the plan"></video><span class="shade"></span><span class="lab"><span class="t">Build</span><span class="s">SetSelekta</span></span></a>
 </div>
@@ -223,6 +228,22 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 </div>
 <script>
 (function () {var go = function () { try { document.querySelectorAll('video').forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }); } catch (e) {} }; go(); setTimeout(go, 400); setTimeout(go, 1500); try { document.querySelectorAll('video').forEach(function (v) { v.addEventListener('canplay', go, { once: true }); }); } catch (e) {}})();
+</script>
+<script>
+/* Landing "Physical" card: sword YouTube Short, muted until the Sound button is pressed.
+   PostHog events: sword_short_play, sword_short_unmute, sword_short_complete. */
+(function(){var card=document.getElementById('sword-card');if(!card)return;var id=(card.getAttribute('data-yt')||'').trim();if(!id)return;
+var ph=function(e){try{posthog.capture(e,{video:id,placement:'landing_physical'})}catch(_){}};
+var holder=document.createElement('div');holder.className='yt';holder.innerHTML='<div id="sword-yt"></div>';
+var btn=card.querySelector('.snd');
+var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
+var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)prev();
+var vid=card.querySelector('video');card.insertBefore(holder,vid.nextSibling);
+var played=false,unmuted=false;var p=new YT.Player('sword-yt',{videoId:id,width:'100%',height:'100%',
+playerVars:{autoplay:1,mute:1,playsinline:1,loop:1,playlist:id,controls:0,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1},
+events:{onReady:function(e){e.target.mute();e.target.playVideo();btn.hidden=false},
+onStateChange:function(e){if(e.data===1){if(vid){vid.remove();vid=null}if(!played){played=true;ph('sword_short_play')}}if(e.data===0)ph('sword_short_complete')}}});
+btn.addEventListener('click',function(){if(p.isMuted()){p.unMute();p.setVolume(80);btn.textContent='Sound on';btn.setAttribute('aria-pressed','true');if(!unmuted){unmuted=true;ph('sword_short_unmute')}}else{p.mute();btn.textContent='Sound off';btn.setAttribute('aria-pressed','false')}});};})();
 </script>
 </body>
 </html>

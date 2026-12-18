@@ -243,7 +243,7 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 
 </div>
 <div class="colR" style="background: #07070B; padding: 32px;">
-<div id="sword-player" data-yt="axvChbpIMMM" style="position: relative; width: 100%; max-width: 420px; aspect-ratio: 9 / 16; overflow: hidden;"><video class="m" src="media/f0a0489a51739bc5e023f509725adac1.mp4" poster="media/e319dbf43e6543f93ca163c965879635.jpg" preload="auto" autoplay muted loop playsinline></video></div>
+<div style="position: relative; width: 100%; max-width: 420px; aspect-ratio: 9 / 16; overflow: hidden;"><video class="m" src="media/f0a0489a51739bc5e023f509725adac1.mp4" poster="media/e319dbf43e6543f93ca163c965879635.jpg" preload="auto" autoplay muted loop playsinline></video></div>
 </div>
 </div>
 <div style="background: #F6F6F4; padding: 48px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px;">
@@ -280,19 +280,6 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 </div>
 <script>
 (function () {var go = function () { try { document.querySelectorAll('video').forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }); } catch (e) {} }; go(); setTimeout(go, 400); setTimeout(go, 1500); try { document.querySelectorAll('video').forEach(function (v) { v.addEventListener('canplay', go, { once: true }); }); } catch (e) {}})();
-</script>
-<script>
-/* Sword Short: set data-yt on #sword-player to a YouTube video ID to swap the local loop for the Short.
-   Starts muted; plays and unmutes are logged to PostHog as sword_short_play / sword_short_unmute. */
-(function(){var box=document.getElementById('sword-player');if(!box)return;var id=(box.getAttribute('data-yt')||'').trim();if(!id)return;
-var ph=function(e,p){try{posthog.capture(e,Object.assign({video:id},p||{}))}catch(_){}};
-box.innerHTML='<div id="sword-yt" style="position:absolute;inset:0;width:100%;height:100%"></div>';
-var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
-var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)prev();
-var played=false,unmuted=false,p=new YT.Player('sword-yt',{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,mute:1,playsinline:1,loop:1,playlist:id,controls:1,rel:0,modestbranding:1},
-events:{onReady:function(e){e.target.mute();e.target.playVideo();
-setInterval(function(){if(!unmuted&&!p.isMuted()){unmuted=true;ph('sword_short_unmute')}},1000)},
-onStateChange:function(e){if(e.data===1&&!played){played=true;ph('sword_short_play')}if(e.data===0)ph('sword_short_complete')}}})};})();
 </script>
 </body>
 </html>

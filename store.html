@@ -62,22 +62,37 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 });
 </script>
 <style>
-.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.st-card{background:#FFFFFF;display:flex;flex-direction:column}
-.st-img{position:relative;aspect-ratio:1 / 1;background:#F6F6F4;overflow:hidden}
-.st-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.st-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
-.st-tag{align-self:flex-start;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;background:#C8FF00;color:#111111}
-.st-tag.c{background:#E9E9E6;color:#4E4E4B}
-.buy{align-self:flex-start;margin-top:auto;background:#111111;color:#FFFFFF;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;text-transform:uppercase;letter-spacing:.02em;padding:12px 22px}
-.buy:hover{background:#C8FF00;color:#111111}
+/* store: minimal */
+.st-hero{padding:72px 16px 24px;box-sizing:border-box}
+.st-hero .st-kick{font-size:16px;text-transform:uppercase;letter-spacing:.2em;color:#3C7A1E}
+.st-hero h1{margin:10px 0 12px;font-size:clamp(40px,5vw,72px);line-height:.95;font-weight:500}
+.st-hero p{margin:0;max-width:560px;font-size:16px;line-height:1.6;color:#4E4E4B}
+.car{position:relative;aspect-ratio:1 / 1;background:#E9E9E6}
+.car .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car .track::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;mix-blend-mode:multiply}
+.car .nav-b{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;font-size:34px;line-height:1;color:#111111;cursor:pointer;opacity:.35;transition:opacity .2s}
+.car:hover .nav-b{opacity:1}.car .prev{left:4px}.car .next{right:4px}
+.car .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}
+.car .dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#B5B5B0;cursor:pointer}
+.car .dots button[aria-current="true"]{background:#111111}
+.st-feature{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;padding:24px 16px 72px;box-sizing:border-box}
+.st-feature .car{flex:1 1 380px;max-width:640px}
+.st-feature .info{flex:1 1 320px;display:flex;flex-direction:column;gap:14px}
+.st-feature h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:44px;line-height:1}
+.info p{margin:0;font-size:15px;line-height:1.6;color:#4E4E4B}
+.info .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tag{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#3C7A1E;white-space:nowrap}
+.tag.c{color:#8A8A85}
+.price{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:500}
+.buy{align-self:flex-start;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid #C8FF00;padding:4px 0}
+.buy:hover{border-bottom-width:5px;color:#111111}
 .sw{display:flex;flex-wrap:wrap;gap:10px}
-.sw button{width:34px;height:34px;border:2px solid #D4D4D0;padding:0;cursor:pointer;border-radius:0}
-.sw button[aria-pressed="true"]{border-color:#111111;box-shadow:0 0 0 2px #C8FF00}
-.gron{display:flex;flex-wrap:wrap;background:#FFFFFF}
-.gron .st-img{flex:1 1 380px;aspect-ratio:auto;min-height:420px}
-.gron .st-body{flex:1 1 380px;padding:48px 44px;gap:18px;justify-content:center}
-@media (max-width:480px){.gron .st-body{padding:32px 20px}.gron .st-img{min-height:320px}}
+.sw button{width:26px;height:26px;border:1px solid #C9C9C4;padding:0;cursor:pointer;border-radius:50%}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #E9E9E6,0 0 0 4px #111111}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:48px 32px;padding:0 16px 48px;box-sizing:border-box;border-top:1px solid #D4D4D0;padding-top:48px}
+.it .info{display:flex;flex-direction:column;gap:10px;padding-top:14px}
+.it h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:26px;line-height:1.05}
 </style>
 </head>
 <body>
@@ -96,77 +111,32 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 </header>
 
 
-<section class="wrap" style="margin-top: 40px; background: #07070B; color: #FFFFFF; padding: 56px 48px; box-sizing: border-box;">
-<div class="cd" style="font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: #C8FF00;">Store</div>
-<h1 class="cd" style="margin: 8px 0 14px; font-size: clamp(44px, 5.4vw, 80px); line-height: 0.95; font-weight: 500;">Things I designed that you can wear.</h1>
-<p class="body" style="color: #C9C9C4; max-width: 640px;">All-over print hoodies, made to order and shipped by Printify. Checkout happens on my Selekta storefront.</p>
+<section class="wrap st-hero">
+<div class="cd st-kick">Store</div>
+<h1 class="cd">Things I designed that you can wear.</h1>
+<p>All-over print hoodies, made to order and shipped by Printify. Checkout happens on my Selekta storefront.</p>
 </section>
 
-<section class="wrap" style="margin-top: 24px;">
-<div class="gron">
-<div class="st-img"><img id="gron-img" src="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/19527/gron-pattern-hoodie-blue.jpg?camera_label=front" alt="Grön Pattern Hoodie in Blue"></div>
-<div class="st-body">
-<span class="st-tag">Available</span>
-<h2 class="h3" style="font-size: 44px;">Grön Pattern Hoodie</h2>
-<p class="body">It started as a final-year university assignment to design something big. I wanted a pattern that looked like one thing up close and something else from far away. From across the room it reads as a blur. Get closer and the ghosts and wibbly shapes start to show up.</p>
-<p class="body">It's a seamless repeat, so it's hard to spot where it tiles. I fell for it, made hoodies for myself and my friends, and I've kept using it ever since. Each colourway pairs two high-contrast colours, printed hood to hem.</p>
-<div class="k" id="gron-name" style="margin: 0;">Blue</div>
-<div class="sw" role="group" aria-label="Colour">
-<button type="button" aria-label="Blue" title="Blue" style="background:#2F4FC9" data-img="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/19527/gron-pattern-hoodie-blue.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380555" data-name="Blue" aria-pressed="true"></button>
-<button type="button" aria-label="Cyan Magenta" title="Cyan Magenta" style="background:#3FC8E4" data-img="https://images-api.printify.com/mockup/6b2559e54b3d0abbb40b56c7/74644/19527/gron-pattern-hoodie-cyan-magenta.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380553" data-name="Cyan Magenta" aria-pressed="false"></button>
-<button type="button" aria-label="Green" title="Green" style="background:#1E8A3C" data-img="https://images-api.printify.com/mockup/6b2559e660b16d883301a443/74644/19527/gron-pattern-hoodie-green.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380556" data-name="Green" aria-pressed="false"></button>
-<button type="button" aria-label="Black" title="Black" style="background:#111111" data-img="https://images-api.printify.com/mockup/6b2559e893dfa08a9f0a1a6f/74644/19527/gron-pattern-hoodie-black.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380557" data-name="Black" aria-pressed="false"></button>
-<button type="button" aria-label="Cream" title="Cream" style="background:#EFE3C2" data-img="https://images-api.printify.com/mockup/6b2559e92e366e7bf2091214/74644/19527/gron-pattern-hoodie-cream.jpg?camera_label=front" data-url="https://selekta.printify.me/product/36380558" data-name="Cream" aria-pressed="false"></button>
-</div>
-<div class="cd" style="font-size: 22px; font-weight: 500;">$49.99 USD · S to 2XL</div>
+<section class="wrap st-feature">
+<div class="car" id="gron-car"><div class="track"><img src="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/19527/gron-pattern-hoodie-blue.jpg?camera_label=front" alt="Grön Pattern Hoodie, front" loading="lazy"><img src="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/21126/gron-pattern-hoodie-blue.jpg?camera_label=back" alt="Grön Pattern Hoodie, back" loading="lazy"><img src="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/20670/gron-pattern-hoodie-blue.jpg?camera_label=man-front" alt="Grön Pattern Hoodie, on a model" loading="lazy"></div><button type="button" class="nav-b prev" aria-label="Previous image">‹</button><button type="button" class="nav-b next" aria-label="Next image">›</button><div class="dots"><button type="button" aria-label="Front" aria-current="true"></button><button type="button" aria-label="Back"></button><button type="button" aria-label="On a model"></button></div></div>
+<div class="info">
+<div class="row"><h2>Grön Pattern Hoodie</h2><span class="tag">Available</span></div>
+<p>It started as a final-year university assignment to design something big. I wanted a pattern that looked like one thing up close and something else from far away. From across the room it reads as a blur. Get closer and the ghosts and wibbly shapes start to show up.</p>
+<p>It's a seamless repeat, so it's hard to spot where it tiles. I fell for it, made hoodies for myself and my friends, and I've kept using it ever since. Each colourway pairs two high-contrast colours, printed hood to hem.</p>
+<div class="k" id="gron-name">Blue</div>
+<div class="sw" role="group" aria-label="Colour"><button type="button" aria-label="Blue" title="Blue" style="background:#2F4FC9" data-pid="6b2559c867047a92e007f1d3" data-slug="gron-pattern-hoodie-blue" data-url="https://selekta.printify.me/product/36380555" data-name="Blue" aria-pressed="true"></button><button type="button" aria-label="Cyan Magenta" title="Cyan Magenta" style="background:#3FC8E4" data-pid="6b2559e54b3d0abbb40b56c7" data-slug="gron-pattern-hoodie-cyan-magenta" data-url="https://selekta.printify.me/product/36380553" data-name="Cyan Magenta" aria-pressed="false"></button><button type="button" aria-label="Green" title="Green" style="background:#1E8A3C" data-pid="6b2559e660b16d883301a443" data-slug="gron-pattern-hoodie-green" data-url="https://selekta.printify.me/product/36380556" data-name="Green" aria-pressed="false"></button><button type="button" aria-label="Black" title="Black" style="background:#111111" data-pid="6b2559e893dfa08a9f0a1a6f" data-slug="gron-pattern-hoodie-black" data-url="https://selekta.printify.me/product/36380557" data-name="Black" aria-pressed="false"></button><button type="button" aria-label="Cream" title="Cream" style="background:#EFE3C2" data-pid="6b2559e92e366e7bf2091214" data-slug="gron-pattern-hoodie-cream" data-url="https://selekta.printify.me/product/36380558" data-name="Cream" aria-pressed="false"></button></div>
+<div class="price">$49.99 USD · S to 2XL</div>
 <a class="buy" id="gron-buy" href="https://selekta.printify.me/product/36380555" target="_blank" rel="noopener">Buy ↗</a>
 </div>
-</div>
 </section>
 
-<section class="wrap" style="margin-top: 24px;">
-<div class="st-grid">
-<div class="st-card">
-<div class="st-img"><img src="https://images-api.printify.com/mockup/6abf0552e1ca72a2640e17c0/74646/19527/live-together-hoodie.jpg?camera_label=front" alt="Live Together Hoodie" loading="lazy"></div>
-<div class="st-body">
-<span class="st-tag">Available</span>
-<h3 class="h3">Live Together Hoodie</h3>
-<p class="body">LIVE, as in the music's live. LIVE, as in we're alive. Either way it means we're all here, together. I made it with SetSelekta for the after: the last set's done and you want something big and comfy. Size up.</p>
-<div class="cd" style="font-size: 20px; font-weight: 500;">$49.99 USD · S to 2XL</div>
-<a class="buy" href="https://selekta.printify.me/product/32624529" target="_blank" rel="noopener">Buy ↗</a>
-</div>
-</div>
-<div class="st-card">
-<div class="st-img"><img src="https://images-api.printify.com/mockup/6b255d0493dfa08a9f0a1ecd/74644/19527/longword-spiral-hoodie.jpg?camera_label=front" alt="CyberSig Hoodie" loading="lazy"></div>
-<div class="st-body">
-<span class="st-tag">Available</span>
-<h3 class="h3">CyberSig Hoodie</h3>
-<p class="body">I love cybersigil patterns, but I'd only ever seen them in black and white, mostly as tattoos. I wanted to see that texture on a garment, so I pushed it into bright, festival colours on black. I made it for me. If you want one too, here it is.</p>
-<div class="cd" style="font-size: 20px; font-weight: 500;">$49.99 USD · S to 2XL</div>
-<a class="buy" href="https://selekta.printify.me/product/36381156" target="_blank" rel="noopener">Buy ↗</a>
-</div>
-</div>
-<div class="st-card">
-<div class="st-img"><img src="https://images-api.printify.com/mockup/6b255d05fa5e9d3e9609f251/74644/19527/red-marble-hoodie.jpg?camera_label=front" alt="Red Marble Hoodie" loading="lazy"></div>
-<div class="st-body">
-<span class="st-tag">Available</span>
-<h3 class="h3">Red Marble Hoodie</h3>
-<p class="body">Red and black marble swirls from hood to hem, with two fists punching out of yellow starbursts on the chest.</p>
-<div class="cd" style="font-size: 20px; font-weight: 500;">$49.99 USD · S to 2XL</div>
-<a class="buy" href="https://selekta.printify.me/product/36381161" target="_blank" rel="noopener">Buy ↗</a>
-</div>
-</div>
-<div class="st-card">
-<div class="st-img"><img src="https://images-api.printify.com/mockup/6b255d06aca00cb378008793/74644/19527/xix3d-hoodie-not-for-sale.jpg?camera_label=front" alt="xix3D hoodie I designed" loading="lazy"></div>
-<div class="st-body">
-<span class="st-tag c">Not for sale</span>
-<h3 class="h3">xix3D Hoodie</h3>
-<p class="body">Merch I designed for xix3D, the company where I grew from first designer to product manager. I made it because I was proud to work there and wanted our own gear.</p>
-</div>
-</div>
-</div>
-<div style="padding: 32px 16px 0;"><a class="more" href="https://selekta.printify.me" target="_blank" rel="noopener">Visit the full storefront ↗</a></div>
+<section class="wrap st-grid">
+<article class="it"><div class="car"><div class="track"><img src="https://images-api.printify.com/mockup/6abf0552e1ca72a2640e17c0/74646/19527/live-together-hoodie.jpg?camera_label=front" alt="Live Together Hoodie, front" loading="lazy"><img src="https://images-api.printify.com/mockup/6abf0552e1ca72a2640e17c0/74646/21126/live-together-hoodie.jpg?camera_label=back" alt="Live Together Hoodie, back" loading="lazy"><img src="https://images-api.printify.com/mockup/6abf0552e1ca72a2640e17c0/74646/20670/live-together-hoodie.jpg?camera_label=man-front" alt="Live Together Hoodie, on a model" loading="lazy"></div><button type="button" class="nav-b prev" aria-label="Previous image">‹</button><button type="button" class="nav-b next" aria-label="Next image">›</button><div class="dots"><button type="button" aria-label="Front" aria-current="true"></button><button type="button" aria-label="Back"></button><button type="button" aria-label="On a model"></button></div></div><div class="info"><div class="row"><h3>Live Together Hoodie</h3><span class="tag">Available</span></div><p>LIVE, as in the music's live. LIVE, as in we're alive. Either way it means we're all here, together. I made it with SetSelekta for the after: the last set's done and you want something big and comfy. Size up.</p><div class="price">$49.99 USD · S to 2XL</div><a class="buy" href="https://selekta.printify.me/product/32624529" target="_blank" rel="noopener">Buy ↗</a></div></article>
+<article class="it"><div class="car"><div class="track"><img src="https://images-api.printify.com/mockup/6b255d0493dfa08a9f0a1ecd/74644/19527/longword-spiral-hoodie.jpg?camera_label=front" alt="CyberSig Hoodie, front" loading="lazy"><img src="https://images-api.printify.com/mockup/6b255d0493dfa08a9f0a1ecd/74644/21126/longword-spiral-hoodie.jpg?camera_label=back" alt="CyberSig Hoodie, back" loading="lazy"><img src="https://images-api.printify.com/mockup/6b255d0493dfa08a9f0a1ecd/74644/20670/longword-spiral-hoodie.jpg?camera_label=man-front" alt="CyberSig Hoodie, on a model" loading="lazy"></div><button type="button" class="nav-b prev" aria-label="Previous image">‹</button><button type="button" class="nav-b next" aria-label="Next image">›</button><div class="dots"><button type="button" aria-label="Front" aria-current="true"></button><button type="button" aria-label="Back"></button><button type="button" aria-label="On a model"></button></div></div><div class="info"><div class="row"><h3>CyberSig Hoodie</h3><span class="tag">Available</span></div><p>I love cybersigil patterns, but I'd only ever seen them in black and white, mostly as tattoos. I wanted to see that texture on a garment, so I pushed it into bright, festival colours on black. I made it for me. If you want one too, here it is.</p><div class="price">$49.99 USD · S to 2XL</div><a class="buy" href="https://selekta.printify.me/product/36381156" target="_blank" rel="noopener">Buy ↗</a></div></article>
+<article class="it"><div class="car"><div class="track"><img src="https://images-api.printify.com/mockup/6b255d05fa5e9d3e9609f251/74644/19527/red-marble-hoodie.jpg?camera_label=front" alt="Red Marble Hoodie, front" loading="lazy"><img src="https://images-api.printify.com/mockup/6b255d05fa5e9d3e9609f251/74644/21126/red-marble-hoodie.jpg?camera_label=back" alt="Red Marble Hoodie, back" loading="lazy"><img src="https://images-api.printify.com/mockup/6b255d05fa5e9d3e9609f251/74644/20670/red-marble-hoodie.jpg?camera_label=man-front" alt="Red Marble Hoodie, on a model" loading="lazy"></div><button type="button" class="nav-b prev" aria-label="Previous image">‹</button><button type="button" class="nav-b next" aria-label="Next image">›</button><div class="dots"><button type="button" aria-label="Front" aria-current="true"></button><button type="button" aria-label="Back"></button><button type="button" aria-label="On a model"></button></div></div><div class="info"><div class="row"><h3>Red Marble Hoodie</h3><span class="tag">Available</span></div><p>Red and black marble swirls from hood to hem, with two fists punching out of yellow starbursts on the chest.</p><div class="price">$49.99 USD · S to 2XL</div><a class="buy" href="https://selekta.printify.me/product/36381161" target="_blank" rel="noopener">Buy ↗</a></div></article>
+<article class="it"><div class="car"><div class="track"><img src="https://images-api.printify.com/mockup/6b255d06aca00cb378008793/74644/19527/xix3d-hoodie-not-for-sale.jpg?camera_label=front" alt="xix3D Hoodie, front" loading="lazy"><img src="https://images-api.printify.com/mockup/6b255d06aca00cb378008793/74644/21126/xix3d-hoodie-not-for-sale.jpg?camera_label=back" alt="xix3D Hoodie, back" loading="lazy"><img src="https://images-api.printify.com/mockup/6b255d06aca00cb378008793/74644/20670/xix3d-hoodie-not-for-sale.jpg?camera_label=man-front" alt="xix3D Hoodie, on a model" loading="lazy"></div><button type="button" class="nav-b prev" aria-label="Previous image">‹</button><button type="button" class="nav-b next" aria-label="Next image">›</button><div class="dots"><button type="button" aria-label="Front" aria-current="true"></button><button type="button" aria-label="Back"></button><button type="button" aria-label="On a model"></button></div></div><div class="info"><div class="row"><h3>xix3D Hoodie</h3><span class="tag c">Not for sale</span></div><p>Merch I designed for xix3D, the company where I grew from first designer to product manager. I made it because I was proud to work there and wanted our own gear.</p></div></article>
 </section>
+<div class="wrap" style="padding: 8px 16px 0;"><a class="more" href="https://selekta.printify.me" target="_blank" rel="noopener">Visit the full storefront ↗</a></div>
 
 <footer id="contact" style="margin-top: 72px; background: #111111; color: #EDEDEB;">
 <div style="max-width: 1360px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px;">
@@ -184,11 +154,21 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 </footer>
 </div>
 <script>
-(function(){var im=document.getElementById('gron-img'),buy=document.getElementById('gron-buy'),nm=document.getElementById('gron-name');
+(function(){
+function wire(car){var tr=car.querySelector('.track'),dots=[].slice.call(car.querySelectorAll('.dots button'));
+var go=function(i){tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
+var cur=function(){return Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth))};
+car.querySelector('.prev').onclick=function(){go(Math.max(0,cur()-1))};
+car.querySelector('.next').onclick=function(){go(Math.min(dots.length-1,cur()+1))};
+dots.forEach(function(d,i){d.onclick=function(){go(i)}});
+tr.addEventListener('scroll',function(){var c=cur();dots.forEach(function(d,i){d.setAttribute('aria-current',i===c?'true':'false')})},{passive:true});}
+document.querySelectorAll('.car').forEach(wire);
+var car=document.getElementById('gron-car'),buy=document.getElementById('gron-buy'),nm=document.getElementById('gron-name');
+var cams=[['19527','front'],['21126','back'],['20670','man-front']];
 document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){
-document.querySelectorAll('.sw button').forEach(function(x){x.setAttribute('aria-pressed','false')});
-b.setAttribute('aria-pressed','true');im.src=b.dataset.img;im.alt='Grön Pattern Hoodie in '+b.dataset.name;buy.href=b.dataset.url;nm.textContent=b.dataset.name;
-try{posthog.capture('store_colour',{colour:b.dataset.name})}catch(e){}});});
+document.querySelectorAll('.sw button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+car.querySelectorAll('img').forEach(function(im,i){im.src='https://images-api.printify.com/mockup/'+b.dataset.pid+'/74644/'+cams[i][0]+'/'+b.dataset.slug+'.jpg?camera_label='+cams[i][1];im.alt=im.alt.replace(/Hoodie.*,/,'Hoodie in '+b.dataset.name+',')});
+buy.href=b.dataset.url;nm.textContent=b.dataset.name;try{posthog.capture('store_colour',{colour:b.dataset.name})}catch(e){}});});
 document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(){try{posthog.capture('store_buy_click',{href:a.href})}catch(e){}})});
 })();
 </script>

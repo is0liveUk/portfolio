@@ -66,6 +66,26 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
   person_profiles: 'identified_only'
 });
 </script>
+<style>
+/* ---- progressive disclosure: At a glance box + collapsible detail ---- */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:#D4D4D0;border:1px solid #D4D4D0;margin-top:10px}
+.glance>div{background:#F6F6F4;padding:18px 20px}
+.glance .k{margin:0 0 6px}
+.glance p.body{font-size:15px;line-height:1.5}
+.gl-head{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#111111;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#26262C}
+.stats>div{background:#07070B;padding:16px 18px;color:#EDEDEB}
+.stats .n{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:500}
+.stats .l{font-size:13px;color:#A9A9B2}
+details.xd{width:100%}
+details.xd>summary{list-style:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;text-transform:uppercase;letter-spacing:.02em;padding:14px 18px;background:#FFFFFF;color:#111111;box-shadow:inset 0 0 0 2px #111111;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.xd>summary::-webkit-details-marker{display:none}
+details.xd>summary::after{content:'+';font-size:26px;line-height:1;color:#3C7A1E}
+details.xd[open]>summary::after{content:'−'}
+details.xd[open]>summary{margin-bottom:16px}
+details.xd.dark>summary{background:#07070B;color:#FFFFFF;box-shadow:inset 0 0 0 2px #C8FF00}
+details.xd.dark>summary::after{color:#C8FF00}
+</style>
 </head>
 <body>
 <div style="font-family: 'Barlow', sans-serif; color: #111111; background: #E9E9E6; min-height: 100vh;">
@@ -76,7 +96,6 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <nav style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center;">
 <a class="nav" href="./#work">Work</a>
 <a class="nav" href="about.html">About</a>
-<a class="nav" href="store.html">Store</a>
 <a class="nav" href="about.html#contact" style="background: #C8FF00; color: #111111; padding: 12px 20px;">Contact</a>
 </nav>
 </div>
@@ -87,6 +106,8 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <a class="cd" href="./#work" style="font-size: 18px; text-transform: uppercase; color: #4E4E4B;">← All work</a>
 <h1 class="cd" style="margin: 0; font-size: clamp(44px, 6vw, 88px); line-height: 0.95; font-weight: 500;">Design to make</h1>
 <p class="body" style="font-size: 19px; max-width: 760px;">Before I built software for wrap shops, I ran the work inside one. 200+ projects from client brief to paneled print file to a finished car. It's why I design products around how things get built.</p>
+<div class="gl-head">At a glance</div>
+<div class="glance"><div><p class="k">Problem</p><p class="body">Clients ask for "make it bold." The file still has to work for the printer and the installer.</p></div><div><p class="k">My role</p><p class="body">Creative Producer at Neon Nine (2020-2022), then Composites Technician at Multimatic (2025-2026).</p></div><div><p class="k">What shipped</p><p class="body">200+ wrap and fabrication projects, plus a carbon fibre sword I built at home.</p></div><div><p class="k">What happened</p><p class="body">I learned that the file is the product. It's why I design software around how things get built.</p></div></div>
 </div>
 <div class="hero">
 <img class="m" src="media/f50ce58f5aeb552064ea19fb3113116e.jpg" alt="Galaxy-print McLaren wrap">
@@ -138,7 +159,6 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <div style="font-size: 13px; color: #A9A9B2;">12 of 200+ · photographed by me unless noted</div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 14px;">
-
 <div style="display: flex; flex-direction: column; gap: 8px;">
 <div class="phd" style="aspect-ratio: 3 / 2;"><img class="m" src="media/f50ce58f5aeb552064ea19fb3113116e.jpg" alt="Pluto Plants McLaren 720S"></div>
 <div class="cd" style="font-size: 22px; font-weight: 500; color: #EDEDEB;">Pluto Plants McLaren 720S</div>
@@ -174,7 +194,8 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <div class="cd" style="font-size: 22px; font-weight: 500; color: #EDEDEB;">Marbled Tesla Model 3</div>
 <div style="font-size: 13px; color: #A9A9B2;">Design &amp; production</div>
 </div>
-
+</div>
+<details class="xd dark" style="margin-top:28px"><summary>Show all 12 builds</summary><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 14px;">
 <div style="display: flex; flex-direction: column; gap: 8px;">
 <div class="phd" style="aspect-ratio: 3 / 2;"><img class="m" src="media/80f07ceff2c30e77c1df8614ae23ce51.jpg" alt="Paisley Challenger"></div>
 <div class="cd" style="font-size: 22px; font-weight: 500; color: #EDEDEB;">Paisley Challenger</div>
@@ -210,8 +231,8 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <div class="cd" style="font-size: 22px; font-weight: 500; color: #EDEDEB;">BMW M4</div>
 <div style="font-size: 13px; color: #A9A9B2;">Colour change · production</div>
 </div>
-
 </div>
+</details>
 </section>
 
 <div class="lime-sep" style="margin-top: 72px;"></div>
@@ -287,6 +308,7 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <a class="nav" href="https://www.linkedin.com/in/ocharest-descomme/" style="color: #FFFFFF;">LinkedIn</a>
 <a class="nav" href="https://www.youtube.com/@WelmingOlive/shorts" target="_blank" rel="noopener" style="color: #FFFFFF;">YouTube</a>
 <a class="nav" href="https://setselekta.com" style="color: #FFFFFF;">SetSelekta</a>
+<a class="nav" href="store.html" style="color: #FFFFFF;">Store</a>
 </div>
 </div>
 </footer>

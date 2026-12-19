@@ -61,6 +61,7 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
   person_profiles: 'identified_only'
 });
 </script>
+<style>.side{display:flex;flex-direction:column;background:#F6F6F4;color:#111111;transition:transform .2s ease}.side:hover{transform:translateY(-2px);color:#111111}.side-go{font-weight:600;font-size:18px;text-transform:uppercase;border-bottom:3px solid #C8FF00;align-self:flex-start;padding:4px 0;margin-top:6px}</style>
 </head>
 <body>
 <div style="font-family: 'Barlow', sans-serif; color: #111111; background: #E9E9E6; min-height: 100vh;">
@@ -71,7 +72,6 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <nav style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center;">
 <a class="nav" href="./#work">Work</a>
 <a class="nav" href="about.html">About</a>
-<a class="nav" href="store.html">Store</a>
 <a class="nav" href="#contact" style="background: #C8FF00; color: #111111; padding: 12px 20px;">Contact</a>
 </nav>
 </div>
@@ -80,7 +80,7 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <section class="wrap" style="margin-top: 40px; display: flex; flex-wrap: wrap; background: #FFFFFF;">
 <div style="flex: 1 1 340px; position: relative; min-height: 520px; background: #07070B;"><img class="m" src="media/ab90baae649adb83e48cc064a879b4f4.jpg" alt="Olivier Charest-Descomme"></div>
 <div style="flex: 999 1 560px; min-width: 0; padding: 56px 48px; display: flex; flex-direction: column; gap: 22px; box-sizing: border-box;">
-<div class="cd" style="font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: #4E4E4B;">About</div>
+<div class="cd" style="font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: #4E4E4B;">Product manager · Designer · Builder · Toronto</div>
 <h1 class="cd" style="margin: 0; font-size: clamp(44px, 5.4vw, 80px); line-height: 0.95; font-weight: 500;">Hey, I'm Olivier. Still a car guy at heart.</h1>
 <p class="body">I started out designing wraps for performance cars, then moved into building the software behind them. I joined xix3D as employee #9 and its first designer, and grew from UX designer to product manager on Zeno, working with 3M and Ford.</p>
 <p class="body">From 2025 to 2026 I made structural carbon fibre parts at Multimatic, and loved the hands-on side of it. At home I built a carbon fibre sword with a programmed LED blade. I also founded and run SetSelekta, a festival planner live at setselekta.com.</p>
@@ -97,12 +97,6 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <div style="font-size: 14px; color: #4E4E4B; padding-top: 4px;">Oct 2025 - Jul 2026</div>
 <div class="cd" style="font-size: 26px; font-weight: 500;">Multimatic</div>
 <div style="font-size: 16px; color: #3E3E3B; line-height: 1.5;">Composites Technician. Structural carbon fibre parts for low-volume, high-performance vehicles.</div>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #D4D4D0;">
-<div style="font-size: 14px; color: #4E4E4B; padding-top: 4px;">2025 - 2026</div>
-<div class="cd" style="font-size: 26px; font-weight: 500;">The sword · side project</div>
-<div style="font-size: 16px; color: #3E3E3B; line-height: 1.5;">Carbon fibre prop sword with an Arduino-driven LED blade. Mould making, composites, electronics, and AI-assisted code.</div>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #D4D4D0;">
@@ -135,6 +129,21 @@ posthog.init('phc_xPX36Wm4cjAgRwRbZzGbBGCw64f9f6ybDFnP9xddfxoH', {
 <div style="font-size: 16px; color: #3E3E3B; line-height: 1.5;">Bachelor of Global Business and Digital Arts.</div>
 </div>
 
+</section>
+
+<section class="wrap" style="background: #FFFFFF; padding: 48px 36px; box-sizing: border-box;">
+<div class="cd" style="font-size: 30px; font-weight: 500; margin-bottom: 6px;">On the side</div>
+<p class="body" style="margin-bottom: 24px;">Things I make because I want them to exist.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<a href="make.html#sword" class="side">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #07070B; overflow: hidden;"><img class="m" src="media/8447ae334deec1403a5ca47fe2e6ea83.jpg" alt="The two carbon fibre sword halves, out of the mould" style="object-position: center 30%;"></div>
+<div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;"><div class="cd" style="font-size: 26px; font-weight: 500;">The carbon fibre sword</div><div style="font-size: 15px; color: #3E3E3B; line-height: 1.5;">A prop sword built from scratch at home, with a programmable LED blade and a 3D model you can spin.</div><div class="cd side-go">See the build →</div></div>
+</a>
+<a href="store.html" class="side">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #F6F6F4; overflow: hidden;"><img class="m" src="https://images-api.printify.com/mockup/6b2559c867047a92e007f1d3/74644/20670/gron-pattern-hoodie-blue.jpg?camera_label=man-front" alt="Grön Pattern Hoodie, on a model" loading="lazy"></div>
+<div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;"><div class="cd" style="font-size: 26px; font-weight: 500;">Grön and other hoodies</div><div style="font-size: 15px; color: #3E3E3B; line-height: 1.5;">All-over-print patterns I designed, made to order.</div><div class="cd side-go">Visit the store →</div></div>
+</a>
+</div>
 </section>
 
 <footer id="contact" class="wrap" style="margin-top: 72px; display: flex; flex-wrap: wrap; background: #111111; color: #EDEDEB;">
